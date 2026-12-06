@@ -14,3 +14,4 @@ Boas-vindas → Cadastro / Login (+ Recuperar senha) → Mapa → Detalhes da re
 Telas internas exigem entrar (sessão simples do navegador, só para demonstração).
 
 Dados de regiões, pedidos/hora e login são demonstrativos. Tailwind e fontes vêm de CDN.
+# app_mvp_motoboy
