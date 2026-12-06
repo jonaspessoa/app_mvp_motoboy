@@ -1,0 +1,1282 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#006948">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APP MOTO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-accent': '#10B981',
+        'demand-high': '#DC2626',
+        'demand-medium': '#EA580C',
+        'demand-low': '#10B981',
+        'gps-blue': '#2563EB',
+        'light-primary': '#006948',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00855D',
+        'light-on-primary-container': '#F5FFF7',
+        'light-secondary': '#3E6753',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C0EDD3',
+        'light-on-secondary-container': '#446D58',
+        'light-tertiary': '#9B3E3B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BA5551',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0D1C2E',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CCDBF3',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E6EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D5E3FC',
+        'light-on-surface': '#0D1C2E',
+        'light-surface-variant': '#D8E6DC',
+        'light-on-surface-variant': '#3D4A42',
+        'light-outline': '#6D7A72',
+        'light-outline-variant': '#BCCAC0',
+        'light-inverse-surface': '#233144',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#68DBA9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#68DBA9',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#25A475',
+        'dark-on-primary-container': '#002114',
+        'dark-secondary': '#A4D0B8',
+        'dark-on-secondary': '#0C3726',
+        'dark-secondary-container': '#28513E',
+        'dark-on-secondary-container': '#97C2AA',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#601214',
+        'dark-tertiary-container': '#DD706B',
+        'dark-on-tertiary-container': '#420004',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#051425',
+        'dark-on-background': '#D5E3FC',
+        'dark-surface': '#051425',
+        'dark-surface-dim': '#051425',
+        'dark-surface-bright': '#2C3A4D',
+        'dark-surface-container-lowest': '#010F20',
+        'dark-surface-container-low': '#0D1C2E',
+        'dark-surface-container': '#122032',
+        'dark-surface-container-high': '#1D2B3D',
+        'dark-surface-container-highest': '#283648',
+        'dark-on-surface': '#D5E3FC',
+        'dark-surface-variant': '#3D4A42',
+        'dark-on-surface-variant': '#BCCAC0',
+        'dark-outline': '#87948B',
+        'dark-outline-variant': '#3D4A42',
+        'dark-inverse-surface': '#D5E3FC',
+        'dark-inverse-on-surface': '#233144',
+        'dark-inverse-primary': '#006C4A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'pulse-ambient': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'pulse-ambient': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'pulse-ambient': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes appMotoFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes appMotoRadarPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.12;
+        transform: scale(1.22);
+      }
+    }
+    .motion-enter {
+      animation: appMotoFadeUp 280ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .motion-enter-delayed {
+      animation: appMotoFadeUp 280ms cubic-bezier(0.2, 0, 0, 1) 80ms both;
+    }
+    .motion-radar {
+      animation: appMotoRadarPulse 2400ms ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-enter,
+      .motion-enter-delayed,
+      .motion-radar {
+        animation: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-enter {
+        animation: none;
+      }
+    }
+    @keyframes appMotoFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .motion-enter {
+      animation: appMotoFadeUp 260ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @keyframes gpsPulse {
+      0%, 100% {
+        opacity: 0.28;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.10;
+        transform: scale(1.18);
+      }
+    }
+    .gps-accuracy-ring {
+      animation: gpsPulse 2400ms ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gps-accuracy-ring {
+        animation: none;
+      }
+    }
+    [data-screen][hidden] { display: none !important; }
+    #toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: #233144; color: #EAF1FF;
+      padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50; }
+    #toast.show { opacity: 1; }
+
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div data-screen="welcome" hidden>
+<div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between px-page-margin py-gutter-xl gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Topo: Marca APP MOTO + ícone de mobilidade/localização -->
+    <header class="flex items-center justify-between pt-gutter-xs motion-enter">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">two_wheeler</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-title-lg tracking-tight text-light-on-surface leading-none" data-design-text-token="title-lg">APP MOTO</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Rotas e demanda</span>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container/60 text-light-on-secondary-container">
+        <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Tempo real</span>
+      </div>
+    </header>
+
+    <!-- Centro: Visual cartográfico minimalista + Proposta de valor -->
+    <main class="flex flex-col gap-gutter-xl my-auto">
+
+      <!-- Ilustração de mapa minimalista com zonas de pedidos -->
+      <section aria-label="Mapa ilustrativo de regiões com maior concentração de pedidos" class="relative w-full rounded-xl bg-light-surface-container-low border border-light-outline-variant/60 overflow-hidden p-gutter-md motion-enter">
+        <div class="relative w-full aspect-[16/11] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/40 overflow-hidden">
+          <svg viewBox="0 0 340 230" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" role="img" aria-label="Mapa estilizado mostrando rota e zonas de alta concentração de pedidos">
+            <!-- Malha urbana sutil em slate -->
+            <path d="M0 44H340M0 98H340M0 154H340M0 198H340" stroke="#D5E3FC" stroke-width="1.25"></path>
+            <path d="M52 0V230M124 0V230M204 0V230M284 0V230" stroke="#D5E3FC" stroke-width="1.25"></path>
+
+            <!-- Vias arteriais -->
+            <path d="M-10 176C48 164 88 122 142 104C198 86 258 92 350 56" stroke="#BCCAC0" stroke-width="6" stroke-linecap="round"></path>
+            <path d="M84 -10C96 52 128 96 154 148C172 184 188 210 212 240" stroke="#BCCAC0" stroke-width="5" stroke-linecap="round"></path>
+
+            <!-- Rota ativa em emerald -->
+            <path d="M74 168C106 150 126 116 164 102C196 90 226 92 254 78" stroke="#006948" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"></path>
+
+            <!-- Zona secundária de pedidos -->
+            <circle cx="88" cy="158" r="24" fill="#10B981" fill-opacity="0.12"></circle>
+            <circle cx="88" cy="158" r="7" fill="#006948"></circle>
+            <circle cx="88" cy="158" r="3" fill="#FFFFFF"></circle>
+
+            <!-- Zona principal de alta concentração de pedidos (com pulso discreto) -->
+            <circle cx="242" cy="82" r="44" fill="#10B981" fill-opacity="0.14" class="motion-radar" style="transform-box: fill-box; transform-origin: center;"></circle>
+            <circle cx="242" cy="82" r="26" fill="#10B981" fill-opacity="0.22"></circle>
+            <circle cx="242" cy="82" r="10" fill="#006948"></circle>
+            <circle cx="242" cy="82" r="4" fill="#FFFFFF"></circle>
+
+            <!-- Terceiro ponto discreto -->
+            <circle cx="158" cy="105" r="5" fill="#3E6753"></circle>
+          </svg>
+
+          <!-- Indicador flutuante limpo sobre o mapa -->
+          <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest/95 border border-light-outline-variant/60">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-accent shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Região com alta demanda</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">1.4 km</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hierarquia textual principal -->
+      <section class="flex flex-col gap-gutter-md motion-enter-delayed">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">Encontre os melhores lugares para entregar.</h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">O APP MOTO ajuda você a identificar as regiões com maior concentração de pedidos para rodar menos vazio e aproveitar melhor o seu tempo na rua.</p>
+      </section>
+    </main>
+
+    <!-- Rodapé de ações: CTA principal -> Cadastro | Link secundário -> Login -->
+    <footer class="flex flex-col items-center gap-gutter-sm pb-gutter-xs motion-enter-delayed">
+      <!-- COMPONENT: button-primary -->
+      <button id="btn-start-signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-route="/cadastro" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Começar agora</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </button>
+
+      <!-- COMPONENT: button-tertiary -->
+      <a id="link-existing-login" href="#/login" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" data-route="/login" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg text-light-primary hover:bg-light-secondary-container/50 active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Já tenho uma conta</span>
+      </a>
+    </footer>
+
+  </div>
+</div>
+<div data-screen="login" hidden>
+<div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between px-page-margin py-gutter-xl gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Topo: Logotipo APP MOTO -->
+    <header class="flex items-center justify-between pt-gutter-xs motion-enter">
+      <a href="#/welcome" data-route="/welcome" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">two_wheeler</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-title-lg tracking-tight text-light-on-surface leading-none" data-design-text-token="title-lg">APP MOTO</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Rotas e demanda</span>
+        </div>
+      </a>
+    </header>
+
+    <!-- Conteúdo principal: Cabeçalho + Formulário de Login -->
+    <main class="flex flex-col gap-gutter-xl my-auto motion-enter">
+
+      <!-- Título e subtítulo -->
+      <section class="flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">Bem-vindo de volta!</h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">Entre na sua conta para encontrar as melhores regiões de entrega.</p>
+      </section>
+
+      <!-- Formulário -->
+      <form id="login-form" class="flex flex-col gap-gutter-lg" novalidate>
+
+        <!-- Campo de e-mail -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="login-email" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+            E-mail
+          </label>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">mail</span>
+            <input id="login-email" name="email" type="email" autocomplete="email" placeholder="motoboy@exemplo.com" required class="w-full border-0 bg-transparent p-0 font-body text-body-lg text-light-on-surface placeholder:text-light-outline focus:ring-0">
+          </div>
+        </div>
+
+        <!-- Campo de senha + link Esqueceu sua senha -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="login-password" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+            Senha
+          </label>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required class="w-full border-0 bg-transparent p-0 font-body text-body-lg text-light-on-surface placeholder:text-light-outline focus:ring-0">
+            <button id="toggle-password" type="button" aria-label="Mostrar senha" aria-pressed="false" class="inline-flex items-center justify-center p-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+
+          <div class="flex justify-end pt-gutter-xs">
+            <a id="link-forgot-password" href="#/recuperar-senha" data-route="/recuperar-senha" class="font-label text-label-sm text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" data-design-text-token="label-sm">Esqueceu sua senha?</a>
+          </div>
+        </div>
+
+        <!-- Botão principal verde: Entrar -->
+        <!-- COMPONENT: button-primary -->
+        <button id="btn-login-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Entrar</span>
+        </button>
+
+      </form>
+
+      <!-- Divisor com texto "ou" -->
+      <div class="flex items-center gap-gutter-md" role="separator" aria-label="ou">
+        <div class="flex-1 h-px bg-light-outline-variant"></div>
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">ou</span>
+        <div class="flex-1 h-px bg-light-outline-variant"></div>
+      </div>
+
+    </main>
+
+    <!-- Rodapé: Link inferior para cadastro -->
+    <footer class="flex items-center justify-center pb-gutter-xs motion-enter">
+      <p class="font-body text-body-md text-light-on-surface-variant text-center" data-design-text-token="body-md">
+        Ainda não tem conta?
+        <a id="link-go-signup" href="#/cadastro" data-route="/cadastro" class="font-label text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm ml-gutter-xs" data-design-text-token="label-lg">Cadastre-se</a>
+      </p>
+    </footer>
+
+  </div>
+</div>
+<div data-screen="cadastro" hidden>
+<div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between px-page-margin py-gutter-lg gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Topo: Logotipo APP MOTO -->
+    <header class="flex items-center justify-between motion-enter">
+      <a href="#/welcome" data-route="/welcome" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">two_wheeler</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-title-lg tracking-tight text-light-on-surface leading-none" data-design-text-token="title-lg">APP MOTO</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Rotas e demanda</span>
+        </div>
+      </a>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="flex flex-col gap-gutter-lg my-auto motion-enter">
+
+      <!-- Título e subtítulo -->
+      <section class="flex flex-col gap-gutter-xs">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">Crie sua conta</h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">Comece a encontrar melhores oportunidades de entrega.</p>
+      </section>
+
+      <!-- Formulário de cadastro -->
+      <form id="signup-form" class="flex flex-col gap-gutter-md" novalidate>
+
+        <!-- Nome completo -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="signup-full-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            Nome completo
+          </label>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">person</span>
+            <input id="signup-full-name" name="fullName" type="text" autocomplete="name" placeholder="Jonas Pessoa" required class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+          </div>
+        </div>
+
+        <!-- E-mail -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="signup-email" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            E-mail
+          </label>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">mail</span>
+            <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="jonas@email.com" required class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+          </div>
+        </div>
+
+        <!-- Telefone -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="signup-phone" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            Telefone
+          </label>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">call</span>
+            <input id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="(11) 99999-9999" required class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+          </div>
+        </div>
+
+        <!-- Senha -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="signup-password" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            Senha
+          </label>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="Crie uma senha" required class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+            <button type="button" data-toggle-target="signup-password" aria-label="Mostrar senha" aria-pressed="false" class="toggle-password-btn inline-flex items-center justify-center p-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirmar senha -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="signup-confirm-password" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            Confirmar senha
+          </label>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+            <input id="signup-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Repita sua senha" required class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+            <button type="button" data-toggle-target="signup-confirm-password" aria-label="Mostrar confirmação de senha" aria-pressed="false" class="toggle-password-btn inline-flex items-center justify-center p-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Checkbox de aceite dos termos de uso -->
+        <label for="signup-accept-terms" class="flex items-start gap-gutter-sm pt-gutter-xs cursor-pointer">
+          <input id="signup-accept-terms" name="acceptTerms" type="checkbox" required class="mt-0.5 w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Concordo com os <span class="text-light-primary font-semibold">Termos de uso</span> e a <span class="text-light-primary font-semibold">Política de privacidade</span>.
+          </span>
+        </label>
+
+        <!-- Botão principal verde: Criar conta -->
+        <!-- COMPONENT: button-primary -->
+        <button id="btn-signup-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Criar conta</span>
+        </button>
+
+      </form>
+
+    </main>
+
+    <!-- Rodapé: Link inferior para login -->
+    <footer class="flex items-center justify-center pt-gutter-xs motion-enter">
+      <p class="font-body text-body-md text-light-on-surface-variant text-center" data-design-text-token="body-md">
+        Já possui uma conta?
+        <a id="link-go-login" href="#/login" data-route="/login" class="font-label text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm ml-gutter-xs" data-design-text-token="label-lg">Entrar</a>
+      </p>
+    </footer>
+
+  </div>
+</div>
+<div data-screen="recuperar-senha" hidden>
+
+<div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col px-page-margin py-gutter-lg gap-gutter-xl">
+  <header class="flex items-center justify-between pt-gutter-xs motion-enter">
+      <a href="#/welcome" data-route="/welcome" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">two_wheeler</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-title-lg tracking-tight text-light-on-surface leading-none" data-design-text-token="title-lg">APP MOTO</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Rotas e demanda</span>
+        </div>
+      </a>
+    </header>
+  <main class="flex flex-col gap-gutter-lg my-auto motion-enter">
+    <div class="flex flex-col gap-gutter-sm">
+      <h1 class="font-display text-headline-md text-light-on-surface">Recuperar senha</h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant">Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.</p>
+    </div>
+    <form id="recover-form" class="flex flex-col gap-gutter-lg" novalidate>
+      <label class="flex flex-col gap-gutter-xs" for="recover-email">
+        <span class="font-label text-label-lg text-light-on-surface">E-mail</span>
+        <span class="flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-gutter-md py-gutter-sm focus-within:ring-2 focus-within:ring-light-primary">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">mail</span>
+          <input id="recover-email" type="email" autocomplete="email" placeholder="motoboy@exemplo.com" required class="w-full border-0 bg-transparent p-0 font-body text-body-lg text-light-on-surface focus:ring-0 focus:outline-none">
+        </span>
+      </label>
+      <p id="recover-msg" class="font-body text-body-md text-light-primary" hidden>Se esse e-mail estiver cadastrado, você receberá o link em instantes.</p>
+      <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-transform">
+        <span class="font-label text-label-lg">Enviar link</span>
+      </button>
+    </form>
+    <a href="#/login" data-route="/login" class="font-label text-label-lg text-light-primary text-center hover:underline">Voltar para o login</a>
+  </main>
+</div>
+</div>
+<div data-screen="mapa" hidden>
+<div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho fixo no topo -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/60 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">two_wheeler</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">APP MOTO</span>
+          <span class="font-body text-body-md text-light-on-surface-variant leading-tight" data-design-text-token="body-md"><span id="hello-name">Olá, Jonas!</span></span>
+        </div>
+      </div>
+
+      <button id="btn-notifications" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificações" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low active:scale-[0.98] transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-demand-high" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Área central do Mapa de São Paulo (ocupa a maior parte da tela) -->
+    <main class="relative flex-1 min-h-[420px] bg-light-surface-container-low overflow-hidden flex flex-col justify-between">
+
+      <!-- Mapa urbano detalhado de São Paulo (SVG vetorial interativo) -->
+      <svg id="sp-map-svg" viewBox="0 0 390 520" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 w-full h-full select-none" role="img" aria-label="Mapa urbano interativo de São Paulo com marcadores de demanda e localização atual">
+        <!-- Base urbana -->
+        <rect width="390" height="520" fill="#EFF4FF"></rect>
+
+        <!-- Áreas verdes (Parques: Ibirapuera, Trianon, Villa-Lobos) -->
+        <path d="M210 345C228 332 258 338 268 358C276 376 260 398 236 394C212 390 198 362 210 345Z" fill="#D8E6DC"></path>
+        <rect x="176" y="216" width="24" height="16" rx="4" fill="#D8E6DC"></rect>
+        <path d="M18 190C34 176 58 184 62 204C66 222 44 236 26 226C12 218 8 200 18 190Z" fill="#D8E6DC"></path>
+
+        <!-- Rio Pinheiros e Rio Tietê -->
+        <path d="M-10 82C72 78 158 64 248 72C312 78 358 68 402 60" stroke="#CCDBF3" stroke-width="14" stroke-linecap="round"></path>
+        <path d="M48 110C42 184 56 262 74 334C92 406 108 468 122 530" stroke="#CCDBF3" stroke-width="12" stroke-linecap="round"></path>
+
+        <!-- Malha de ruas secundárias -->
+        <g stroke="#DCE9FF" stroke-width="1.5">
+          <path d="M0 128H390M0 172H390M0 218H390M0 264H390M0 310H390M0 356H390M0 402H390M0 448H390"></path>
+          <path d="M44 0V520M96 0V520M148 0V520M200 0V520M252 0V520M304 0V520M356 0V520"></path>
+        </g>
+
+        <!-- Grandes avenidas de São Paulo (Paulista, Faria Lima, 23 de Maio, Rebouças, Radial Leste) -->
+        <g stroke="#FFFFFF" stroke-linecap="round">
+          <!-- Av. Paulista -->
+          <path d="M132 248L244 202" stroke-width="7"></path>
+          <!-- Av. Rebouças / Consolação -->
+          <path d="M88 292L166 218L228 148" stroke-width="6"></path>
+          <!-- Av. Brigadeiro Faria Lima -->
+          <path d="M74 224L112 374" stroke-width="6"></path>
+          <!-- Av. 23 de Maio -->
+          <path d="M236 142L224 318L206 462" stroke-width="6"></path>
+          <!-- Radial Leste / Centro -->
+          <path d="M228 148L378 156" stroke-width="5.5"></path>
+          <!-- Av. Santo Amaro / Ibirapuera -->
+          <path d="M134 334L178 468" stroke-width="5"></path>
+        </g>
+
+        <!-- Contorno sutil nas avenidas principais -->
+        <g stroke="#BCCAC0" stroke-width="1" stroke-linecap="round" opacity="0.75">
+          <path d="M132 248L244 202"></path>
+          <path d="M88 292L166 218L228 148"></path>
+          <path d="M74 224L112 374"></path>
+          <path d="M236 142L224 318L206 462"></path>
+        </g>
+
+        <!-- Rótulos discretos de bairros de São Paulo -->
+        <g fill="#55615A" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="0.3">
+          <text x="206" y="136">CENTRO</text>
+          <text x="174" y="196">PAULISTA</text>
+          <text x="68" y="256">PINHEIROS</text>
+          <text x="92" y="346">ITAIM BIBI</text>
+          <text x="234" y="374">MOEMA</text>
+          <text x="278" y="286">VILA MARIANA</text>
+          <text x="286" y="142">TATUAPÉ</text>
+          <text x="64" y="148">PERDIZES</text>
+        </g>
+
+        <!-- Localização atual do motoboy (Indicador azul + círculo de precisão GPS) -->
+        <g id="motoboy-gps" transform="translate(158, 258)">
+          <circle cx="0" cy="0" r="38" fill="#2563EB" fill-opacity="0.16" class="gps-accuracy-ring" style="transform-box: fill-box; transform-origin: center;"></circle>
+          <circle cx="0" cy="0" r="22" fill="#2563EB" fill-opacity="0.12" stroke="#2563EB" stroke-opacity="0.35" stroke-width="1"></circle>
+          <circle cx="0" cy="0" r="9" fill="#FFFFFF"></circle>
+          <circle cx="0" cy="0" r="6" fill="#2563EB"></circle>
+        </g>
+
+        <!-- Marcadores de Baixa Demanda (Verde) -->
+        <g class="demand-marker cursor-pointer" data-region="Saúde • Zona Sul" data-level="Baixa" data-distance="4,1 km" data-orders="~5 pedidos/h" transform="translate(268, 424)">
+          <circle cx="0" cy="0" r="14" fill="#10B981" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2"></circle>
+        </g>
+        <g class="demand-marker cursor-pointer" data-region="Santana • Zona Norte" data-level="Baixa" data-distance="5,8 km" data-orders="~4 pedidos/h" transform="translate(216, 86)">
+          <circle cx="0" cy="0" r="14" fill="#10B981" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2"></circle>
+        </g>
+        <g class="demand-marker cursor-pointer" data-region="Lapa • Zona Oeste" data-level="Baixa" data-distance="4,6 km" data-orders="~6 pedidos/h" transform="translate(56, 118)">
+          <circle cx="0" cy="0" r="14" fill="#10B981" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2"></circle>
+        </g>
+
+        <!-- Marcadores de Média Demanda (Laranja) -->
+        <g class="demand-marker cursor-pointer" data-region="Moema • Zona Sul" data-level="Média" data-distance="2,9 km" data-orders="~11 pedidos/h" transform="translate(218, 366)">
+          <circle cx="0" cy="0" r="16" fill="#EA580C" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="8" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"></circle>
+        </g>
+        <g class="demand-marker cursor-pointer" data-region="Vila Mariana • Centro-Sul" data-level="Média" data-distance="2,4 km" data-orders="~10 pedidos/h" transform="translate(292, 304)">
+          <circle cx="0" cy="0" r="16" fill="#EA580C" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="8" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"></circle>
+        </g>
+        <g class="demand-marker cursor-pointer" data-region="Perdizes • Zona Oeste" data-level="Média" data-distance="2,7 km" data-orders="~9 pedidos/h" transform="translate(94, 166)">
+          <circle cx="0" cy="0" r="16" fill="#EA580C" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="8" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"></circle>
+        </g>
+
+        <!-- Marcadores de Alta Demanda (Vermelho) -->
+        <g class="demand-marker cursor-pointer" data-region="Av. Paulista • Bela Vista" data-level="Alta" data-distance="1,2 km" data-orders="~18 pedidos/h" transform="translate(198, 220)">
+          <circle cx="0" cy="0" r="22" fill="#DC2626" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="10" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"></circle>
+        </g>
+        <g class="demand-marker cursor-pointer" data-region="Pinheiros • Faria Lima" data-level="Alta" data-distance="1,7 km" data-orders="~16 pedidos/h" transform="translate(88, 276)">
+          <circle cx="0" cy="0" r="20" fill="#DC2626" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="9.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"></circle>
+        </g>
+        <g class="demand-marker cursor-pointer" data-region="Itaim Bibi • Zona Sul" data-level="Alta" data-distance="2,3 km" data-orders="~15 pedidos/h" transform="translate(116, 364)">
+          <circle cx="0" cy="0" r="20" fill="#DC2626" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="9.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"></circle>
+        </g>
+        <g class="demand-marker cursor-pointer" data-region="Centro • República" data-level="Alta" data-distance="2,1 km" data-orders="~17 pedidos/h" transform="translate(238, 154)">
+          <circle cx="0" cy="0" r="20" fill="#DC2626" fill-opacity="0.18"></circle>
+          <circle cx="0" cy="0" r="9.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"></circle>
+        </g>
+      </svg>
+
+      <!-- Indicadores flutuantes no topo do mapa -->
+      <section aria-label="Resumo de demanda" class="relative z-10 px-gutter-md pt-gutter-md grid grid-cols-2 gap-gutter-sm">
+        <div class="bg-light-surface-container-lowest/95 border border-light-outline-variant/60 rounded-lg px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Regiões monitoradas</span>
+          <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">10</span>
+        </div>
+
+        <div class="bg-light-surface-container-lowest/95 border border-light-outline-variant/60 rounded-lg px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-demand-high shrink-0" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Alta demanda</span>
+          </div>
+          <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">4</span>
+        </div>
+      </section>
+
+      <!-- Botão flutuante para centralizar localização (canto inferior direito do mapa, alcance de uma mão) -->
+      <div class="relative z-10 px-gutter-md pb-gutter-md flex justify-end">
+        <!-- COMPONENT: button-icon -->
+        <button id="btn-center-gps" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Centralizar localização" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low active:scale-[0.98] transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">my_location</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Painel inferior: Legenda + Chamada + Card demonstrativo de alta demanda -->
+    <section aria-label="Regiões próximas" class="relative z-10 bg-light-surface-container-lowest border-t border-light-outline-variant/60 rounded-t-xl px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+
+      <!-- Legenda de intensidade da demanda -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Demanda:</span>
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-demand-high" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Alta</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-demand-medium" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Média</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-demand-low" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Baixa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Texto principal do painel -->
+      <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">
+        Explore as regiões próximas de você
+      </h2>
+
+      <!-- Card demonstrativo de região com alta demanda -->
+      <div id="region-preview-card" class="bg-light-surface-container-low border border-light-outline-variant/60 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span id="region-level-dot" class="w-3 h-3 rounded-full bg-demand-high shrink-0" aria-hidden="true"></span>
+          <div class="flex flex-col min-w-0">
+            <span id="region-name" class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Av. Paulista • Bela Vista</span>
+            <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+              <span id="region-meta" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1,2 km • ~18 pedidos/h</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-go-region" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-transform duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Ir</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">navigation</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Navegação inferior fixa com três opções: Mapa, Explorar, Perfil -->
+    <nav aria-label="Navegação principal" class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-gutter-md py-gutter-xs grid grid-cols-3">
+      <a href="#/mapa" data-route="/mapa" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">map</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Mapa</span>
+      </a>
+
+      <a href="#/explorar" data-route="/explorar" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explorar</span>
+      </a>
+
+      <a href="#/perfil" data-route="/perfil" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+      </a>
+    </nav>
+
+  </div>
+</div>
+<div data-screen="explorar" hidden>
+
+<div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between">
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/60 px-page-margin py-gutter-md">
+    <h1 class="font-display text-title-lg text-light-on-surface">Explorar regiões</h1>
+  </header>
+  <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-md motion-enter">
+    <p class="font-body text-body-md text-light-on-surface-variant">Regiões ordenadas por demanda estimada. Dados demonstrativos.</p>
+    <ul id="explore-list" class="flex flex-col gap-gutter-sm"></ul>
+  </main>
+  <nav aria-label="Navegação principal" class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-gutter-md py-gutter-xs grid grid-cols-3">
+      <a href="#/mapa" data-route="/mapa" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Mapa</span>
+      </a>
+
+      <a href="#/explorar" data-route="/explorar" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explorar</span>
+      </a>
+
+      <a href="#/perfil" data-route="/perfil" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+      </a>
+    </nav>
+</div>
+</div>
+<div data-screen="regiao" hidden>
+<div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho contextual: Botão voltar + Título -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/60 px-gutter-md py-gutter-sm flex items-center gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button id="btn-back" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low active:scale-[0.98] transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Detalhes da região</span>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg motion-enter">
+
+      <!-- Identificação da região -->
+      <section aria-label="Identificação da região" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h1 class="font-display text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+            <span id="rg-name">Mooca — São Paulo</span>
+          </h1>
+
+          <span id="rg-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+            <span id="rg-dot" class="w-2 h-2 rounded-full bg-demand-high" aria-hidden="true"></span><span id="rg-level" class="font-label text-label-sm" data-design-text-token="label-sm">Alta demanda</span>
+          </span>
+        </div>
+
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+          <span id="rg-desc">Região com grande concentração de estabelecimentos e potencial de entregas.</span>
+        </p>
+      </section>
+
+      <!-- Indicadores da região (grid 2x2) -->
+      <section aria-label="Indicadores da região" class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">receipt_long</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md"><span id="rg-orders">32 pedidos/hora</span></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Estimativa atual</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">near_me</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md"><span id="rg-dist">1,2 km</span></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">De distância</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">storefront</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md"><span id="rg-shops">18 estabelecimentos</span></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ativos na região</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">schedule</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md"><span id="rg-peak">11h às 14h</span></span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Horário de pico</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pequeno mapa mostrando a região selecionada -->
+      <section aria-label="Mapa da região selecionada" class="flex flex-col gap-gutter-xs">
+        <div class="relative w-full aspect-[16/10] rounded-xl bg-light-surface-container-low border border-light-outline-variant/60 overflow-hidden">
+          <svg viewBox="0 0 342 214" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" role="img" aria-label="Mapa ilustrativo da região selecionada com área de concentração em vermelho">
+            <rect width="342" height="214" fill="#EFF4FF"></rect>
+
+            <!-- Área verde discreta -->
+            <path d="M254 148C268 138 292 142 300 158C306 172 290 190 270 186C252 182 244 160 254 148Z" fill="#D8E6DC"></path>
+
+            <!-- Malha urbana da Mooca -->
+            <g stroke="#DCE9FF" stroke-width="1.5">
+              <path d="M0 42H342M0 84H342M0 126H342M0 168H342"></path>
+              <path d="M46 0V214M104 0V214M162 0V214M220 0V214M278 0V214"></path>
+            </g>
+
+            <!-- Vias principais (Av. Paes de Barros / Rua da Mooca) -->
+            <g stroke="#FFFFFF" stroke-linecap="round">
+              <path d="M-10 132L352 88" stroke-width="7"></path>
+              <path d="M148 -10L192 224" stroke-width="6.5"></path>
+              <path d="M40 20L294 196" stroke-width="4.5"></path>
+            </g>
+            <g stroke="#BCCAC0" stroke-width="1" stroke-linecap="round" opacity="0.7">
+              <path d="M-10 132L352 88"></path>
+              <path d="M148 -10L192 224"></path>
+            </g>
+
+            
+
+            <!-- Área de concentração destacada em vermelho translúcido -->
+            <circle cx="171" cy="107" r="62" fill="#DC2626" fill-opacity="0.14"></circle>
+            <circle cx="171" cy="107" r="38" fill="#DC2626" fill-opacity="0.24"></circle>
+
+            <!-- Marcador centralizado -->
+            <circle cx="171" cy="107" r="11" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"></circle>
+            <circle cx="171" cy="107" r="3.5" fill="#FFFFFF"></circle>
+          </svg>
+
+          <div class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest/95 border border-light-outline-variant/60 flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-demand-high" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Zona de concentração</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Rodapé: Botão verde "Ver no mapa" + Texto discreto "Dados demonstrativos" -->
+    <footer class="px-page-margin pb-gutter-xl pt-gutter-sm flex flex-col items-center gap-gutter-sm">
+      <!-- COMPONENT: button-primary -->
+      <button id="btn-view-on-map" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-route="/mapa" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Ver no mapa</span>
+      </button>
+
+      <span class="font-label text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm">
+        Dados demonstrativos
+      </span>
+    </footer>
+
+  </div>
+</div>
+<div data-screen="perfil" hidden>
+<div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho com título "Meu perfil" -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/60 px-page-margin py-gutter-md">
+      <h1 class="font-display text-title-lg text-light-on-surface" data-design-text-token="title-lg">Meu perfil</h1>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg motion-enter">
+
+      <!-- Cartão de identidade do usuário -->
+      <section aria-label="Dados do usuário" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-gutter-md flex items-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="font-display text-headline-md" data-design-text-token="headline-md">J</span>
+        </div>
+
+        <div class="flex flex-col items-start gap-gutter-xs min-w-0">
+          <h2 class="font-headline text-title-lg text-light-on-surface truncate" data-design-text-token="title-lg">Jonas Pessoa</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">jonas@email.com</p>
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+            Entregador
+          </span>
+        </div>
+      </section>
+
+      <!-- Seção Conta -->
+      <section aria-label="Conta" class="flex flex-col gap-gutter-sm">
+        <h3 class="font-label text-label-sm text-light-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">Conta</h3>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg divide-y divide-light-outline-variant/40 overflow-hidden">
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low active:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">badge</span>
+              <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Meus dados</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low active:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">edit</span>
+              <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Editar informações</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low active:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">location_on</span>
+              <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Preferências de localização</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low active:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">notifications</span>
+              <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Notificações</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Seção Aplicativo -->
+      <section aria-label="Aplicativo" class="flex flex-col gap-gutter-sm">
+        <h3 class="font-label text-label-sm text-light-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">Aplicativo</h3>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg divide-y divide-light-outline-variant/40 overflow-hidden">
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low active:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">info</span>
+              <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Sobre o APP MOTO</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low active:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">verified_user</span>
+              <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Política de privacidade</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" class="w-full px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low active:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">description</span>
+              <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Termos de uso</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Botão Sair da conta em vermelho discreto -->
+      <div class="pt-gutter-xs">
+        <button id="btn-logout" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" data-route="/login" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-error hover:bg-light-error-container/40 active:scale-[0.98] transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Sair da conta</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Navegação inferior fixa com Mapa, Explorar e Perfil (Perfil selecionado) -->
+    <nav aria-label="Navegação principal" class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-gutter-md py-gutter-xs grid grid-cols-3">
+      <a href="#/mapa" data-route="/mapa" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Mapa</span>
+      </a>
+
+      <a href="#/explorar" data-route="/explorar" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explorar</span>
+      </a>
+
+      <a href="#/perfil" data-route="/perfil" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+      </a>
+    </nav>
+
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var REGIONS = [
+    { name: "Av. Paulista • Bela Vista", level: "Alta", dist: "1,2 km", orders: 18, shops: 24, peak: "11h às 14h" },
+    { name: "Centro • República", level: "Alta", dist: "2,1 km", orders: 17, shops: 31, peak: "11h às 14h" },
+    { name: "Pinheiros • Faria Lima", level: "Alta", dist: "1,7 km", orders: 16, shops: 22, peak: "12h às 15h" },
+    { name: "Itaim Bibi • Zona Sul", level: "Alta", dist: "2,3 km", orders: 15, shops: 19, peak: "12h às 15h" },
+    { name: "Moema • Zona Sul", level: "Média", dist: "2,9 km", orders: 11, shops: 14, peak: "19h às 22h" },
+    { name: "Vila Mariana • Centro-Sul", level: "Média", dist: "2,4 km", orders: 10, shops: 13, peak: "19h às 22h" },
+    { name: "Perdizes • Zona Oeste", level: "Média", dist: "2,7 km", orders: 9, shops: 11, peak: "18h às 21h" },
+    { name: "Lapa • Zona Oeste", level: "Baixa", dist: "4,6 km", orders: 6, shops: 8, peak: "18h às 21h" },
+    { name: "Saúde • Zona Sul", level: "Baixa", dist: "4,1 km", orders: 5, shops: 7, peak: "19h às 21h" },
+    { name: "Santana • Zona Norte", level: "Baixa", dist: "5,8 km", orders: 4, shops: 6, peak: "19h às 21h" }
+  ];
+  var DESC = {
+    "Alta": "Região com grande concentração de estabelecimentos e potencial de entregas.",
+    "Média": "Região com movimento moderado de pedidos ao longo do dia.",
+    "Baixa": "Região com poucos pedidos no momento."
+  };
+  var COLORS = { "Alta": "bg-demand-high", "Média": "bg-demand-medium", "Baixa": "bg-demand-low" };
+  var BADGES = {
+    "Alta": "bg-light-error-container text-light-on-error-container",
+    "Média": "bg-orange-100 text-orange-900",
+    "Baixa": "bg-light-secondary-container text-light-on-secondary-container"
+  };
+  var selected = REGIONS[0];
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = document.querySelectorAll("[data-screen]");
+  var PUBLIC = { welcome: 1, login: 1, cadastro: 1, "recuperar-senha": 1 };
+
+  function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; }
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+
+  function findRegion(name) { return REGIONS.filter(function (r) { return r.name === name; })[0]; }
+
+  function fillRegion() {
+    var r = selected;
+    $("rg-name").textContent = r.name;
+    $("rg-desc").textContent = DESC[r.level];
+    $("rg-orders").textContent = r.orders + " pedidos/hora";
+    $("rg-dist").textContent = r.dist;
+    $("rg-shops").textContent = r.shops + " estabelecimentos";
+    $("rg-peak").textContent = r.peak;
+    $("rg-level").textContent = r.level + " demanda";
+    $("rg-dot").className = "w-2 h-2 rounded-full " + COLORS[r.level];
+    $("rg-badge").className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full shrink-0 " + BADGES[r.level];
+  }
+
+  function fillUser() {
+    var name = store("am_name") || "Jonas Pessoa";
+    var email = store("am_email");
+    var first = name.split(" ")[0];
+    $("hello-name").textContent = "Olá, " + first + "!";
+    var p = document.querySelector('[data-screen="perfil"]');
+    p.querySelector("h2").textContent = name;
+    if (email) p.querySelector("p").textContent = email;
+    p.querySelector('[aria-hidden="true"] span').textContent = first.charAt(0).toUpperCase();
+  }
+
+  function buildExplore() {
+    var ul = $("explore-list");
+    ul.innerHTML = "";
+    REGIONS.forEach(function (r) {
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<button type="button" class="w-full text-left bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low active:scale-[0.99] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">' +
+        '<span class="flex items-center gap-gutter-sm min-w-0"><span class="w-3 h-3 rounded-full shrink-0 ' + COLORS[r.level] + '"></span>' +
+        '<span class="flex flex-col min-w-0"><span class="font-headline text-title-md text-light-on-surface truncate"></span>' +
+        '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + r.dist + " • ~" + r.orders + ' pedidos/h</span></span></span>' +
+        '<span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span></button>';
+      li.querySelector(".truncate").textContent = r.name;
+      li.firstChild.addEventListener("click", function () { selected = r; go("/regiao"); });
+      ul.appendChild(li);
+    });
+  }
+
+  function current() { return (location.hash || "").replace(/^#\/?/, "").split("?")[0] || "welcome"; }
+
+  function render() {
+    var name = current();
+    var ok = false;
+    screens.forEach(function (s) { if (s.getAttribute("data-screen") === name) ok = true; });
+    if (!ok) name = "welcome";
+    if (!PUBLIC[name] && !store("am_logged")) { go("/login", true); return; }
+    screens.forEach(function (s) { s.hidden = s.getAttribute("data-screen") !== name; });
+    if (name === "regiao") fillRegion();
+    if (name === "mapa" || name === "perfil") fillUser();
+    window.scrollTo(0, 0);
+    document.title = "APP MOTO";
+  }
+
+  function go(route, replace) {
+    var h = "#" + route;
+    if (replace) { history.replaceState(null, "", h); render(); }
+    else if (location.hash === h) render();
+    else location.hash = h;
+  }
+  window.appMotoRouter = go;
+  window.addEventListener("hashchange", render);
+
+  // links / botões com data-route
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-route]");
+    if (!el) return;
+    e.preventDefault();
+    var route = el.getAttribute("data-route");
+    if (el.id === "btn-logout") { try { sessionStorage.clear(); } catch (x) {} }
+    go(route);
+  });
+
+  // senha: mostrar/ocultar (login + cadastro)
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("#toggle-password, .toggle-password-btn");
+    if (!btn) return;
+    var id = btn.getAttribute("data-toggle-target") || "login-password";
+    var input = $(id), icon = btn.querySelector(".material-symbols-outlined");
+    if (!input || !icon) return;
+    var hidden = input.type === "password";
+    input.type = hidden ? "text" : "password";
+    icon.textContent = hidden ? "visibility_off" : "visibility";
+    btn.setAttribute("aria-label", hidden ? "Ocultar senha" : "Mostrar senha");
+    btn.setAttribute("aria-pressed", hidden ? "true" : "false");
+  });
+
+  // login
+  $("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("login-email").value.trim();
+    var pass = $("login-password").value;
+    if (!email || !pass) { toast("Preencha e-mail e senha"); return; }
+    store("am_logged", "1");
+    if (email) store("am_email", email);
+    go("/mapa");
+  });
+
+  // cadastro
+  $("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var p1 = $("signup-password").value, p2 = $("signup-confirm-password").value;
+    if (p1 !== p2) { toast("As senhas não conferem"); return; }
+    if (!$("signup-full-name").value.trim()) { toast("Informe seu nome"); return; }
+    store("am_logged", "1");
+    store("am_name", $("signup-full-name").value.trim());
+    store("am_email", $("signup-email").value.trim());
+    go("/mapa");
+  });
+
+  // recuperar senha
+  $("recover-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!$("recover-email").value.trim()) { toast("Informe seu e-mail"); return; }
+    $("recover-msg").hidden = false;
+  });
+
+  // mapa: seleção de região + botão Ir
+  document.querySelectorAll(".demand-marker").forEach(function (m) {
+    m.addEventListener("click", function () {
+      var r = findRegion(this.getAttribute("data-region"));
+      if (r) selected = r;
+      $("region-name").textContent = selected.name;
+      $("region-meta").textContent = selected.dist + " • ~" + selected.orders + " pedidos/h";
+      $("region-level-dot").className = "w-3 h-3 rounded-full shrink-0 " + COLORS[selected.level];
+    });
+  });
+  $("btn-go-region").addEventListener("click", function () {
+    var r = findRegion($("region-name").textContent);
+    if (r) selected = r;
+    go("/regiao");
+  });
+  $("btn-center-gps").addEventListener("click", function () {
+    var g = $("motoboy-gps"); if (g) g.setAttribute("transform", "translate(158, 258)");
+  });
+  $("btn-notifications").addEventListener("click", function () { toast("Sem notificações novas"); });
+
+  // detalhes: voltar
+  $("btn-back").addEventListener("click", function () {
+    if (history.length > 1) history.back(); else go("/mapa");
+  });
+
+  // perfil: itens ainda sem tela
+  document.querySelectorAll('[data-screen="perfil"] button:not([data-route])').forEach(function (b) {
+    b.addEventListener("click", function () { toast("Em breve"); });
+  });
+
+  buildExplore();
+  render();
+})();
+
+</script>
+</body></html>
