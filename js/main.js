@@ -23,7 +23,9 @@ function gps(){ if(!navigator.geolocation){location.hash='#/gps';return}
 const val={email:v=>/^\S+@\S+\.\S+$/.test(v)||'E-mail inválido',senha:v=>v.length>=6||'Mínimo de 6 caracteres',nome:v=>v.trim().length>=2||'Informe seu nome'};
 app.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));let ok=true;
   f.querySelectorAll('[data-e]').forEach(s=>{const k=s.dataset.e,r=val[k](d[k]||'');s.textContent=r===true?'':r;if(r!==true)ok=false});if(!ok)return;
-  if(f.dataset.form==='login'){const u=store.get('account');if(!u||u.email!==d.email||u.senha!==d.senha){toast('E-mail ou senha incorretos');return}store.set('user',{nome:u.nome,email:u.email});track('login')}
+  if(f.dataset.form==='login'){const u=store.get('account');if(!u){toast('Nenhuma conta neste aparelho. Crie uma conta ou use o acesso demo.');return}
+    if(u.email.toLowerCase()!==d.email.trim().toLowerCase()){toast('E-mail não encontrado neste aparelho.');return}
+    if(u.senha!==d.senha){toast('Senha incorreta.');return}store.set('user',{nome:u.nome,email:u.email});track('login')}
   else{store.set('account',d);store.set('user',{nome:d.nome,email:d.email});track('cadastro_concluido')}
   location.hash='#/permissao'});
 app.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-act],[data-filtro],[data-theme],[data-track]');if(!t)return;
@@ -31,6 +33,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-act],
   if(t.dataset.filtro){store.set('filtro',t.dataset.filtro);render()}
   if(t.dataset.theme){setTheme(t.dataset.theme);render()}
   const a=t.dataset.act;if(!a)return;
+  if(a==='demo'){store.set('account',{nome:'Motoboy Demo',email:'demo@motoradar.app',senha:'demo123'});store.set('user',{nome:'Motoboy Demo',email:'demo@motoradar.app'});track('login_demo');location.hash='#/permissao'}
   if(a==='gps')gps();
   if(a==='semgps'){store.set('perm',true);location.hash='#/mapa'}
   if(a==='ajustes')toast('Abra os ajustes do navegador e permita a localização para este site.');
