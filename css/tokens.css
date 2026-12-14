@@ -1,0 +1,18 @@
+/* Tokens "Tech Urbano" — fonte: Figma Moto Radar MVP (coleções Cores e Cores Claro) */
+:root,:root[data-theme=dark]{
+  --night:#101715;--carbon:#19221F;--raised:#22302B;--border:#2A3631;
+  --green:#00C781;--mint:#8AFFC8;--cloud:#F1F5F3;--steel:#929E98;
+  --amber:#F5B942;--red:#F05B62;
+  --green-tint:#0E2E24;--red-tint:#3A1D20;--amber-tint:#3A2E14;--on-green:#06130E;
+  --map-bg:#0c1311;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme=dark]){--night:#F1F5F3;--carbon:#FFFFFF;--raised:#E6EDE9;--border:#D3DDD8;
+  --green:#00C781;--mint:#007F4F;--cloud:#101715;--steel:#5B6862;--amber:#C98200;--red:#D8434B;
+  --green-tint:#DDF5EA;--red-tint:#FBE3E5;--amber-tint:#FBEFD3;--on-green:#06130E;--map-bg:#E6EDE9}
+}
+:root[data-theme=light]{--night:#F1F5F3;--carbon:#FFFFFF;--raised:#E6EDE9;--border:#D3DDD8;
+  --green:#00C781;--mint:#007F4F;--cloud:#101715;--steel:#5B6862;--amber:#C98200;--red:#D8434B;
+  --green-tint:#DDF5EA;--red-tint:#FBE3E5;--amber-tint:#FBEFD3;--on-green:#06130E;--map-bg:#E6EDE9}
+:root{--r:12px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  --font-title:Sora,Inter,system-ui,sans-serif;--font-ui:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
